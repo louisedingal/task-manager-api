@@ -1,6 +1,14 @@
 doctrine:
     dbal:
-        url: '%env(resolve:DATABASE_URL)%'
+        # Use explicit MySQL connection settings so both CLI and web
+        # use the same Docker MySQL instance (visible in phpMyAdmin at :8082).
+        driver: 'pdo_mysql'
+        host: '127.0.0.1'
+        port: 3311
+        dbname: 'task_manager_api_db'
+        user: 'Task_user'
+        password: 'Task_password'
+        server_version: '8.0'
 
         # IMPORTANT: You MUST configure your server version,
         # either here or in the DATABASE_URL env var (see .env file)

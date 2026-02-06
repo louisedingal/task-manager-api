@@ -1,0 +1,45 @@
+version: "3.9"
+
+# Explicit project name so containers show under "task-manager-api"
+name: task-manager-api
+
+services:
+  mysql:
+    image: mysql:8.0
+    platform: linux/amd64
+    container_name: task_mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: Task_root_password
+      MYSQL_DATABASE: task_manager_api_db
+      MYSQL_USER: Task_user
+      MYSQL_PASSWORD: Task_password
+    ports:
+      - "3311:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - task_network
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    platform: linux/amd64
+    container_name: task_phpmyadmin
+    restart: unless-stopped
+    environment:
+      PMA_HOST: mysql
+      PMA_USER: Task_user
+      PMA_PASSWORD: Task_password
+    ports:
+      - "8082:80"
+    depends_on:
+      - mysql
+    networks:
+      - task_network
+
+volumes:
+  mysql_data:
+
+networks:
+  task_network:
+    driver: bridge
